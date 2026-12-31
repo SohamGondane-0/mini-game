@@ -1,0 +1,96 @@
+:root {
+    --paper: #F5F1E8;
+    --ink: #1F1B16;
+    --x: #B4441C;
+    --o: #2F5D8A;
+    --line: #CFC7B6;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: Georgia, 'Times New Roman', serif;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+}
+
+h1 {
+    font-weight: normal;
+    font-size: clamp(28px, 7vw, 40px);
+    margin: 0 0 8px;
+}
+
+#status {
+    font-family: Arial, sans-serif;
+    font-size: 17px;
+    min-height: 26px;
+    margin-bottom: 20px;
+}
+
+#board {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    width: min(88vw, 340px);
+    aspect-ratio: 1;
+}
+
+.cell {
+    background: none;
+    border: none;
+    border-right: 2px solid var(--line);
+    border-bottom: 2px solid var(--line);
+    font-family: Georgia, serif;
+    font-size: clamp(44px, 14vw, 72px);
+    color: var(--ink);
+    cursor: pointer;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.cell:nth-child(3n) {
+    border-right: none;
+}
+
+.cell:nth-child(n+7) {
+    border-bottom: none;
+}
+
+.cell:focus-visible {
+    outline: 3px solid var(--o);
+    outline-offset: -3px;
+}
+
+.cell.x {
+    color: var(--x);
+}
+
+.cell.o {
+    color: var(--o);
+}
+
+.cell.win {
+    background: rgba(31, 27, 22, 0.07);
+}
+
+#reset {
+    margin-top: 24px;
+    padding: 12px 26px;
+    font-size: 16px;
+    font-family: Arial, sans-serif;
+    background: var(--ink);
+    color: var(--paper);
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
